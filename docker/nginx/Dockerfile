@@ -1,5 +1,5 @@
 # 1 : vue compile
-FROM node:24-alpine AS frontend-build
+FROM node:24-alpine3.24 AS frontend-build
 
 WORKDIR /frontend
 
@@ -14,7 +14,7 @@ ENV VITE_API_URL=${VITE_API_URL}
 RUN npm run build
 
 # 2 : prod server
-FROM nginx:alpine
+FROM nginx:stable-alpine3.24
 
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=frontend-build /frontend/dist /frontend/dist
